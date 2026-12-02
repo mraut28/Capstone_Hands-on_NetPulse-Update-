@@ -37,7 +37,11 @@ Expect 201. Execute `PATCH /devices/{device_id}/status` for `RTR-101` with `{"st
 
 Run `python -m pytest -q` from the project root with the environment activated. Database tests use temporary SQLite files, never the live database. Run `python -m examples.sqlite_crud_demo` to demonstrate create, read, update, and delete in a separate temporary database. There is no public delete endpoint.
 
+Run `python -m examples.async_probe_demo` to compare sequential and concurrent simulated probes. Each probe waits 0.2 seconds without contacting a device.
+
 The routes validate HTTP requests and centralized handlers translate service errors into HTTP responses. The service owns registration and transition rules; the repository maps devices and alerts to SQLite; the event function creates and saves offline alerts through the repository. A request-scoped session commits the status and alert together, or rolls both back on failure. The in-memory repository still implements the same protocol for isolated tests. All layers are packaged and deployed as one application, making this a modular monolith.
+
+An `InMemoryDeviceRepository` starts empty for each new instance and loses its data on process restart. The running API uses SQLite instead, so its data survives restart.
 
 FastAPI generates `/openapi.json` from route declarations, response codes, and Pydantic models, and uses that contract to render Swagger UI.
 

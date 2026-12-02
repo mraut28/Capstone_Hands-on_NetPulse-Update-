@@ -92,3 +92,17 @@ def test_summary_and_probe(client, device):
     assert client.get("/devices/RTR-101").json() == device
     assert client.get("/alerts").json() == []
     assert client.get("/devices/missing/probe").status_code == 404
+    assert client.patch("/devices/RTR-101/status", json={"status": "offline"}).status_code == 200
+    assert client.get("/devices/summary").json() == {
+        "total_devices": 2,
+        "online_count": 1,
+        "offline_count": 1,
+        "device_types": ["router", "switch"],
+    }
+    assert client.patch("/devices/RTR-101/status", json={"status": "offline"}).status_code == 200
+    alerts = client.get("/alerts").json()
+    assert len(alerts) == 1
+    assert alerts[0]["device_id"] == "RTR-101"
+    assert client.get("/devices/RTR-101/probe").json()["simulated"] is True
+    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+    assert client.get("/alerts").json() == alerts
