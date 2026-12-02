@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import asyncio
+
+from app.events import create_offline_alert
+from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus, DeviceSummary, ProbeResponse
+from app.repositories.device_repository import DeviceRepository
+
+
+class DeviceAlreadyExistsError(Exception):
+    pass
+
+
+class DeviceNotFoundError(Exception):
+    pass
+
+
+class DeviceService:
+    def __init__(self, repository: DeviceRepository) -> None:
+        self._repository = repository
+
+    def register(self, device: DeviceCreate) -> DeviceResponse:
+        if self._repository.get_device(device.device_id) is not None:
+            raise DeviceAlreadyExistsError(device.device_id)
+        return self._repository.add_device(DeviceResponse(**device.model_dump()))
+
+    def list(self) -> list[DeviceResponse]:
+        return self._repository.list_devices()
+
+    def get(self, device_id: str) -> DeviceResponse:
+        device = self._repository.get_device(device_id)
+        if device is None:
+            raise DeviceNotFoundError(device_id)
+        return device
+
+    def update_status(self, device_id: str, status: DeviceStatus) -> DeviceResponse:
+        previous = self.get(device_id)
+        device = self._repository.update_status(device_id, status)
+        if previous.status == "online" and status == "offline":
+            create_offline_alert(self._repository, device_id)
+        return device
+
+    def list_alerts(self) -> list[AlertResponse]:
+        return self._repository.list_alerts()
+
+    def summary(self) -> DeviceSummary:
+        devices = self.list()
+        online_count = sum(device.status == "online" for device in devices)
+        return DeviceSummary(
+            total_devices=len(devices),
+            online_count=online_count,
+            offline_count=len(devices) - online_count,
+            device_types=sorted({device.device_type for device in devices}),
+        )
+
+    async def probe(self, device_id: str) -> ProbeResponse:
+        await asyncio.to_thread(self.get, device_id)
+        return ProbeResponse(device_id=device_id, simulated=True, reachable=True)
