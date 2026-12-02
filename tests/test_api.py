@@ -1,5 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
 
 from app.main import app
 from app.repositories.device_repository import InMemoryDeviceRepository
@@ -8,12 +9,15 @@ from app.services.device_service import DeviceService
 
 
 @pytest.fixture
-def client():
+def client(tmp_path, monkeypatch):
+    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
+    monkeypatch.setattr("app.main.engine", engine)
     service = DeviceService(InMemoryDeviceRepository())
     app.dependency_overrides[get_service] = lambda: service
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+    engine.dispose()
 
 
 @pytest.fixture
