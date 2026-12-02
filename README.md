@@ -10,7 +10,7 @@ From the project root, create and activate a Python virtual environment and inst
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload --no-access-log
 ```
 
 On Linux, Python cannot create a virtual environment in a path containing `:`. If the project path contains a colon, create it elsewhere instead, for example `python3 -m venv "$HOME/.virtualenvs/netpulse-capstone"`, then activate it with `source "$HOME/.virtualenvs/netpulse-capstone/bin/activate"`. Select that interpreter in VS Code as well.
@@ -40,6 +40,22 @@ Run `python -m pytest -q` from the project root with the environment activated. 
 The routes validate HTTP requests and centralized handlers translate service errors into HTTP responses. The service owns registration and transition rules; the repository maps devices and alerts to SQLite; the event function creates and saves offline alerts through the repository. A request-scoped session commits the status and alert together, or rolls both back on failure. The in-memory repository still implements the same protocol for isolated tests. All layers are packaged and deployed as one application, making this a modular monolith.
 
 FastAPI generates `/openapi.json` from route declarations, response codes, and Pydantic models, and uses that contract to render Swagger UI.
+
+## Logs and request tracing
+
+Application events are JSON objects with fields such as `event`, `level`, `timestamp`, `request_id`, and, for device events, `device_id`. A request ID identifies one HTTP request; a device ID identifies a stored device and may appear in many requests. The API accepts `X-Request-ID` values containing 1-64 ASCII letters, digits, underscores, or hyphens; otherwise it generates an ID. The response returns the accepted or generated ID.
+
+For example, after registering a fresh `RTR-401`, run:
+
+```bash
+curl -i -X PATCH http://127.0.0.1:8000/devices/RTR-401/status \
+  -H 'Content-Type: application/json' -H 'X-Request-ID: lab-trace-401' \
+  -d '{"status":"offline"}'
+```
+
+Search the JSON logs for `lab-trace-401` to connect `device_status_changed`, `offline_alert_created`, and `request_completed`. INFO records describe normal operations, WARNING records describe handled domain errors, and ERROR records describe unexpected failures. Workflow events are emitted when changes are staged; a successful `request_completed` confirms the request transaction committed.
+
+Do not log request bodies, credentials, personal data, connection URLs, or raw exception messages. The processor masks top-level fields named `password`, `token`, `api_key`, `authorization`, and `secret` case-insensitively; it is only a safety net and does not redact nested data. Unexpected-error logs include stack-frame names and line numbers without exception messages. The app does not log query strings; the recommended `--no-access-log` option also prevents Uvicorn's separate access log from recording them. Uvicorn may still report unhandled exception details, so exception messages must not contain secrets.
 
 ## Python runtime
 
