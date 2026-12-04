@@ -1,6 +1,10 @@
 from typing import Protocol
 
-from app.models import AlertResponse, DeviceResponse, DeviceStatus
+from app.models import AlertResponse, DeviceAnalytics, DeviceResponse, DeviceStatus
+
+
+class DeviceAlreadyExistsError(Exception):
+    pass
 
 
 class DeviceRepository(Protocol):
@@ -10,3 +14,4 @@ class DeviceRepository(Protocol):
     def update_status(self, device_id: str, status: DeviceStatus) -> DeviceResponse: ...
     def save_alert(self, alert: AlertResponse) -> None: ...
     def list_alerts(self) -> list[AlertResponse]: ...
+    def get_analytics(self) -> DeviceAnalytics: ...

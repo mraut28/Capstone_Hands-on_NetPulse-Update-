@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import create_engine
@@ -11,7 +11,9 @@ from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceReposi
 
 @pytest.fixture
 def sessions(tmp_path):
-    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}", connect_args={"check_same_thread": False})
+    engine = create_engine(
+        f"sqlite:///{tmp_path / 'test.db'}", connect_args={"check_same_thread": False}
+    )
     Base.metadata.create_all(engine)
     yield sessionmaker(bind=engine, expire_on_commit=False)
     engine.dispose()
@@ -19,9 +21,16 @@ def sessions(tmp_path):
 
 def test_repository_persists_devices_and_alerts(sessions):
     device = DeviceResponse(
-        device_id="RTR-101", name="Branch Router", device_type="router", ip_address="192.168.10.1"
+        device_id="RTR-101",
+        name="Branch Router",
+        device_type="router",
+        ip_address="192.168.10.1",
     )
-    alert = AlertResponse(device_id=device.device_id, message="Device went offline", timestamp=datetime.now(timezone.utc))
+    alert = AlertResponse(
+        device_id=device.device_id,
+        message="Device went offline",
+        timestamp=datetime.now(UTC),
+    )
     with sessions.begin() as session:
         repository = SQLAlchemyDeviceRepository(session)
         repository.add_device(device)

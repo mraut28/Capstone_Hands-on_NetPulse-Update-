@@ -15,14 +15,19 @@ def main() -> None:
             Base.metadata.create_all(engine)
             with Session(engine) as session:
                 device = DeviceRow(
-                    device_id="DEMO-1", name="Demo Router", device_type="router",
-                    ip_address="192.168.10.1", status="online",
+                    device_id="DEMO-1",
+                    name="Demo Router",
+                    device_type="router",
+                    ip_address="192.168.10.1",
+                    status="online",
                 )
                 session.add(device)
                 session.commit()
                 print("Create: added DEMO-1")
 
-                device = session.scalar(select(DeviceRow).where(DeviceRow.device_id == "DEMO-1"))
+                device = session.scalar(
+                    select(DeviceRow).where(DeviceRow.device_id == "DEMO-1")
+                )
                 if device is None:
                     raise RuntimeError("The demo device was not created")
                 print(f"Read: {device.device_id} is {device.status}")

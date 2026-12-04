@@ -12,7 +12,9 @@ async def main() -> None:
     print(f"Sequential: {sequential} ({perf_counter() - started:.3f} seconds)")
 
     started = perf_counter()
-    concurrent = await asyncio.gather(*(simulate_device_probe(device_id) for device_id in device_ids))
+    concurrent = await asyncio.gather(
+        *(simulate_device_probe(device_id) for device_id in device_ids)
+    )
     print(f"Concurrent: {concurrent} ({perf_counter() - started:.3f} seconds)")
 
 

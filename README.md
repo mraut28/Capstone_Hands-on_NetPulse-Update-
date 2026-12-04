@@ -33,6 +33,12 @@ In `/docs`, execute `POST /devices` with a device ID that does not already exist
 
 Expect 201. Execute `PATCH /devices/{device_id}/status` for `RTR-101` with `{"status": "offline"}` twice; each response is 200. `GET /alerts` gains exactly one alert. Registering `RTR-101` again returns 409. An initially offline device or a repeated offline update does not create an alert. Another online-to-offline transition creates another alert. `GET /devices/summary` counts devices, and `GET /devices/RTR-101/probe` returns a simulated result without changing stored data. Restarting Uvicorn does not clear the database. Use fresh IDs for another walkthrough; do not delete data you need.
 
+## Device analytics and demo alerts
+
+`GET /analytics/devices` returns device totals, online/offline counts by type, alert totals, alert counts for every device (including devices with no alerts), repeated-alert devices, and the latest alert per device. The React dashboard reads these values from the API.
+
+Before adding demonstration rows, back up `netpulse.db`. From the project root, run `python -m scripts.seed_demo_alerts` to insert four idempotent alerts marked `[DEMO H7]`; run it again to verify no duplicates. Run `python -m scripts.seed_demo_alerts --cleanup` to remove only those marked demo alerts. Existing learner alerts and devices are left unchanged.
+
 ## Tests and architecture
 
 Run `python -m pytest -q` from the project root with the environment activated. Database tests use temporary SQLite files, never the live database. Run `python -m examples.sqlite_crud_demo` to demonstrate create, read, update, and delete in a separate temporary database. There is no public delete endpoint.
@@ -44,6 +50,12 @@ The routes validate HTTP requests and centralized handlers translate service err
 An `InMemoryDeviceRepository` starts empty for each new instance and loses its data on process restart. The running API uses SQLite instead, so its data survives restart.
 
 FastAPI generates `/openapi.json` from route declarations, response codes, and Pydantic models, and uses that contract to render Swagger UI.
+
+## Request validation
+
+Device registration requires a nonempty ID, name, device type, and IPv4 address. Surrounding whitespace is removed from IDs, names, and IP addresses. IDs are limited to 64 ASCII letters, digits, underscores, and hyphens; names are limited to 100 characters and cannot contain control characters. Device type must be `router`, `switch`, or `server`, and status must be `online` or `offline` (default `online`). Extra fields, invalid types, and malformed values are rejected with HTTP 422. Validation errors describe the field and problem without echoing submitted values. Existing records remain readable even if they do not meet the new registration rules.
+
+Duplicate IDs return HTTP 409, including concurrent registrations; missing devices return HTTP 404. Status changes and alerts are committed together, and invalid requests do not change stored data. This application does not currently have user accounts or password fields, so it does not implement password validation or authentication.
 
 ## Logs and request tracing
 

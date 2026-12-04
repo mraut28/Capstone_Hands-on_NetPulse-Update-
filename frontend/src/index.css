@@ -1,9 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2933;
-  background: #f4f6f8;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: #17352d;
+  background: #f1f5f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f1f5f2;
+  background-image: linear-gradient(rgba(31, 82, 62, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 82, 62, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
 }

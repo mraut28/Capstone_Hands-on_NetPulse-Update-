@@ -3,7 +3,6 @@ import re
 
 import structlog
 
-
 _configured = False
 _sensitive_fields = {"password", "token", "api_key", "authorization", "secret"}
 

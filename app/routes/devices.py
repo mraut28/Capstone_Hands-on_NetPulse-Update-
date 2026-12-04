@@ -1,12 +1,21 @@
-from fastapi import APIRouter, Depends, status
 import structlog
+from fastapi import APIRouter, Depends, Query, status
 
 from app.db.database import get_session
 from app.logging_config import safe_device_id
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceSummary, ProbeResponse, StatusUpdate
+from app.models import (
+    AlertResponse,
+    DeviceAnalytics,
+    DeviceCreate,
+    DeviceResponse,
+    DeviceStatus,
+    DeviceSummary,
+    DeviceType,
+    ProbeResponse,
+    StatusUpdate,
+)
 from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
 from app.services.device_service import DeviceService
-
 
 router = APIRouter()
 
@@ -21,18 +30,32 @@ def get_service(session=Depends(get_session, scope="function")) -> DeviceService
     status_code=status.HTTP_201_CREATED,
     responses={409: {"description": "Device ID already exists"}},
 )
-def register_device(device: DeviceCreate, device_service: DeviceService = Depends(get_service, scope="function")):
-    structlog.get_logger("netpulse.routes").info("device_registration_requested", device_id=safe_device_id(device.device_id))
+def register_device(
+    device: DeviceCreate,
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
+    structlog.get_logger("netpulse.routes").info(
+        "device_registration_requested", device_id=safe_device_id(device.device_id)
+    )
     return device_service.register(device)
 
 
 @router.get("/devices", response_model=list[DeviceResponse])
-def list_devices(device_service: DeviceService = Depends(get_service, scope="function")):
-    return device_service.list()
+def list_devices(
+    status_filter: DeviceStatus | None = Query(None, alias="status"),
+    device_type: DeviceType | None = None,
+    search: str | None = Query(None, max_length=100),
+    limit: int | None = Query(None, ge=1, le=100),
+    offset: int | None = Query(None, ge=0),
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
+    return device_service.list(status_filter, device_type, search, limit, offset)
 
 
 @router.get("/devices/summary", response_model=DeviceSummary)
-def device_summary(device_service: DeviceService = Depends(get_service, scope="function")):
+def device_summary(
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
     return device_service.summary()
 
 
@@ -41,7 +64,10 @@ def device_summary(device_service: DeviceService = Depends(get_service, scope="f
     response_model=DeviceResponse,
     responses={404: {"description": "Device not found"}},
 )
-def get_device(device_id: str, device_service: DeviceService = Depends(get_service, scope="function")):
+def get_device(
+    device_id: str,
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
     return device_service.get(device_id)
 
 
@@ -50,7 +76,10 @@ def get_device(device_id: str, device_service: DeviceService = Depends(get_servi
     response_model=ProbeResponse,
     responses={404: {"description": "Device not found"}},
 )
-async def probe_device(device_id: str, device_service: DeviceService = Depends(get_service, scope="function")):
+async def probe_device(
+    device_id: str,
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
     return await device_service.probe(device_id)
 
 
@@ -60,7 +89,9 @@ async def probe_device(device_id: str, device_service: DeviceService = Depends(g
     responses={404: {"description": "Device not found"}},
 )
 def update_device_status(
-    device_id: str, update: StatusUpdate, device_service: DeviceService = Depends(get_service, scope="function")
+    device_id: str,
+    update: StatusUpdate,
+    device_service: DeviceService = Depends(get_service, scope="function"),
 ):
     return device_service.update_status(device_id, update.status)
 
@@ -68,6 +99,13 @@ def update_device_status(
 @router.get("/alerts", response_model=list[AlertResponse])
 def list_alerts(device_service: DeviceService = Depends(get_service, scope="function")):
     return device_service.list_alerts()
+
+
+@router.get("/analytics/devices", response_model=DeviceAnalytics)
+def device_analytics(
+    device_service: DeviceService = Depends(get_service, scope="function"),
+):
+    return device_service.get_analytics()
 
 
 @router.get("/health", response_model=dict[str, str])

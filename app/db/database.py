@@ -8,7 +8,9 @@ class Base(DeclarativeBase):
     pass
 
 
-engine = create_engine("sqlite:///./netpulse.db", connect_args={"check_same_thread": False})
+engine = create_engine(
+    "sqlite:///./netpulse.db", connect_args={"check_same_thread": False}
+)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 
