@@ -1,0 +1,1969 @@
+Run started:2026-12-04 04:37:53.826277+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:35:4
+34	def test_endpoints_and_transition(client, device):
+35	    assert client.get("/health").json() == {"status": "ok"}
+36	    assert client.get("/devices").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:36:4
+35	    assert client.get("/health").json() == {"status": "ok"}
+36	    assert client.get("/devices").json() == []
+37	    assert client.post("/devices", json=device).status_code == 201
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:37:4
+36	    assert client.get("/devices").json() == []
+37	    assert client.post("/devices", json=device).status_code == 201
+38	    assert client.post("/devices", json=device).status_code == 409
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:38:4
+37	    assert client.post("/devices", json=device).status_code == 201
+38	    assert client.post("/devices", json=device).status_code == 409
+39	    assert client.get("/devices").json() == [device]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:39:4
+38	    assert client.post("/devices", json=device).status_code == 409
+39	    assert client.get("/devices").json() == [device]
+40	    assert client.get("/devices/RTR-101").json() == device
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:40:4
+39	    assert client.get("/devices").json() == [device]
+40	    assert client.get("/devices/RTR-101").json() == device
+41	    for _ in range(2):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:43:8
+42	        response = client.patch("/devices/RTR-101/status", json={"status": "offline"})
+43	        assert response.status_code == 200
+44	        assert response.json()["status"] == "offline"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:44:8
+43	        assert response.status_code == 200
+44	        assert response.json()["status"] == "offline"
+45	    alerts = client.get("/alerts").json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:46:4
+45	    alerts = client.get("/alerts").json()
+46	    assert len(alerts) == 1
+47	    assert alerts[0]["device_id"] == "RTR-101"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:47:4
+46	    assert len(alerts) == 1
+47	    assert alerts[0]["device_id"] == "RTR-101"
+48	    assert client.get("/devices/missing").status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:48:4
+47	    assert alerts[0]["device_id"] == "RTR-101"
+48	    assert client.get("/devices/missing").status_code == 404
+49	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:49:4
+48	    assert client.get("/devices/missing").status_code == 404
+49	    assert (
+50	        client.patch("/devices/missing/status", json={"status": "offline"}).status_code
+51	        == 404
+52	    )
+53	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:66:4
+65	    device[field] = value
+66	    assert client.post("/devices", json=device).status_code == 422
+67	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:71:4
+70	    client.post("/devices", json=device)
+71	    assert (
+72	        client.patch("/devices/RTR-101/status", json={"status": "unknown"}).status_code
+73	        == 422
+74	    )
+75	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:94:4
+93	    device[field] = value
+94	    assert client.post("/devices", json=device).status_code == 422
+95	    assert client.get("/devices").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:95:4
+94	    assert client.post("/devices", json=device).status_code == 422
+95	    assert client.get("/devices").json() == []
+96	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:99:4
+98	def test_request_validation_and_normalization(client, device):
+99	    assert client.post("/devices", json={}).status_code == 422
+100	    rejected = client.post("/devices", json={**device, "password": "secret"})
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'secret'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./tests/test_api.py:100:55
+99	    assert client.post("/devices", json={}).status_code == 422
+100	    rejected = client.post("/devices", json={**device, "password": "secret"})
+101	    assert rejected.status_code == 422
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:101:4
+100	    rejected = client.post("/devices", json={**device, "password": "secret"})
+101	    assert rejected.status_code == 422
+102	    assert "secret" not in rejected.text
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:102:4
+101	    assert rejected.status_code == 422
+102	    assert "secret" not in rejected.text
+103	    response = client.post(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:112:4
+111	    )
+112	    assert response.status_code == 201
+113	    assert response.json() == device
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:113:4
+112	    assert response.status_code == 201
+113	    assert response.json() == device
+114	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:114:4
+113	    assert response.json() == device
+114	    assert (
+115	        client.patch(
+116	            "/devices/RTR-101/status", json={"status": "offline", "extra": True}
+117	        ).status_code
+118	        == 422
+119	    )
+120	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:120:4
+119	    )
+120	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+121	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:125:4
+124	    response = client.post("/devices", json={**device, "device_type": "secret-value"})
+125	    assert response.status_code == 422
+126	    assert "secret-value" not in response.text
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:126:4
+125	    assert response.status_code == 422
+126	    assert "secret-value" not in response.text
+127	    assert response.json()["detail"][0]["loc"] == ["body", "device_type"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:127:4
+126	    assert "secret-value" not in response.text
+127	    assert response.json()["detail"][0]["loc"] == ["body", "device_type"]
+128	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:132:4
+131	    schema = client.get("/openapi.json").json()
+132	    assert sum(len(operations) for operations in schema["paths"].values()) == 8
+133	    assert "409" in schema["paths"]["/devices"]["post"]["responses"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:133:4
+132	    assert sum(len(operations) for operations in schema["paths"].values()) == 8
+133	    assert "409" in schema["paths"]["/devices"]["post"]["responses"]
+134	    assert "404" in schema["paths"]["/devices/{device_id}"]["get"]["responses"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:134:4
+133	    assert "409" in schema["paths"]["/devices"]["post"]["responses"]
+134	    assert "404" in schema["paths"]["/devices/{device_id}"]["get"]["responses"]
+135	    assert "404" in schema["paths"]["/devices/{device_id}/status"]["patch"]["responses"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:135:4
+134	    assert "404" in schema["paths"]["/devices/{device_id}"]["get"]["responses"]
+135	    assert "404" in schema["paths"]["/devices/{device_id}/status"]["patch"]["responses"]
+136	    assert schema["components"]["schemas"]["DeviceCreate"]["examples"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:136:4
+135	    assert "404" in schema["paths"]["/devices/{device_id}/status"]["patch"]["responses"]
+136	    assert schema["components"]["schemas"]["DeviceCreate"]["examples"]
+137	    assert schema["components"]["schemas"]["StatusUpdate"]["examples"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:137:4
+136	    assert schema["components"]["schemas"]["DeviceCreate"]["examples"]
+137	    assert schema["components"]["schemas"]["StatusUpdate"]["examples"]
+138	    assert client.get("/docs").status_code == 200
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:138:4
+137	    assert schema["components"]["schemas"]["StatusUpdate"]["examples"]
+138	    assert client.get("/docs").status_code == 200
+139	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:142:4
+141	def test_summary_and_probe(client, device):
+142	    assert client.post("/devices", json=device).status_code == 201
+143	    switch = {**device, "device_id": "SW-102", "device_type": "switch"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:144:4
+143	    switch = {**device, "device_id": "SW-102", "device_type": "switch"}
+144	    assert client.post("/devices", json=switch).status_code == 201
+145	    assert client.get("/devices/summary").json() == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:145:4
+144	    assert client.post("/devices", json=switch).status_code == 201
+145	    assert client.get("/devices/summary").json() == {
+146	        "total_devices": 2,
+147	        "online_count": 2,
+148	        "offline_count": 0,
+149	        "device_types": ["router", "switch"],
+150	    }
+151	    assert client.get("/devices/RTR-101/probe").json() == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:151:4
+150	    }
+151	    assert client.get("/devices/RTR-101/probe").json() == {
+152	        "device_id": "RTR-101",
+153	        "simulated": True,
+154	        "reachable": True,
+155	    }
+156	    assert client.get("/devices/RTR-101").json() == device
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:156:4
+155	    }
+156	    assert client.get("/devices/RTR-101").json() == device
+157	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:157:4
+156	    assert client.get("/devices/RTR-101").json() == device
+157	    assert client.get("/alerts").json() == []
+158	    assert client.get("/devices/missing/probe").status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:158:4
+157	    assert client.get("/alerts").json() == []
+158	    assert client.get("/devices/missing/probe").status_code == 404
+159	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:159:4
+158	    assert client.get("/devices/missing/probe").status_code == 404
+159	    assert (
+160	        client.patch("/devices/RTR-101/status", json={"status": "offline"}).status_code
+161	        == 200
+162	    )
+163	    assert client.get("/devices/summary").json() == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:163:4
+162	    )
+163	    assert client.get("/devices/summary").json() == {
+164	        "total_devices": 2,
+165	        "online_count": 1,
+166	        "offline_count": 1,
+167	        "device_types": ["router", "switch"],
+168	    }
+169	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:169:4
+168	    }
+169	    assert (
+170	        client.patch("/devices/RTR-101/status", json={"status": "offline"}).status_code
+171	        == 200
+172	    )
+173	    alerts = client.get("/alerts").json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:174:4
+173	    alerts = client.get("/alerts").json()
+174	    assert len(alerts) == 1
+175	    assert alerts[0]["device_id"] == "RTR-101"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:175:4
+174	    assert len(alerts) == 1
+175	    assert alerts[0]["device_id"] == "RTR-101"
+176	    assert client.get("/devices/RTR-101/probe").json()["simulated"] is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:176:4
+175	    assert alerts[0]["device_id"] == "RTR-101"
+176	    assert client.get("/devices/RTR-101/probe").json()["simulated"] is True
+177	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:177:4
+176	    assert client.get("/devices/RTR-101/probe").json()["simulated"] is True
+177	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+178	    assert client.get("/alerts").json() == alerts
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_api.py:178:4
+177	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+178	    assert client.get("/alerts").json() == alerts
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:33:4
+32	    registered = service.register(device)
+33	    assert registered.device_id == "RTR-101"
+34	    assert registered.status == "online"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:34:4
+33	    assert registered.device_id == "RTR-101"
+34	    assert registered.status == "online"
+35	    assert service.get(device.device_id) == registered
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:35:4
+34	    assert registered.status == "online"
+35	    assert service.get(device.device_id) == registered
+36	    assert service.list() == [registered]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:36:4
+35	    assert service.get(device.device_id) == registered
+36	    assert service.list() == [registered]
+37	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:54:4
+53	    service.register(device.model_copy(update={"status": "offline"}))
+54	    assert service.list_alerts() == []
+55	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:59:4
+58	    service.register(device)
+59	    assert service.update_status(device.device_id, "offline").status == "offline"
+60	    alerts = service.list_alerts()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:61:4
+60	    alerts = service.list_alerts()
+61	    assert len(alerts) == 1
+62	    assert alerts[0].device_id == device.device_id
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:62:4
+61	    assert len(alerts) == 1
+62	    assert alerts[0].device_id == device.device_id
+63	    assert "offline" in alerts[0].message
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:63:4
+62	    assert alerts[0].device_id == device.device_id
+63	    assert "offline" in alerts[0].message
+64	    assert alerts[0].timestamp.utcoffset() == UTC.utcoffset(None)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:64:4
+63	    assert "offline" in alerts[0].message
+64	    assert alerts[0].timestamp.utcoffset() == UTC.utcoffset(None)
+65	    service.update_status(device.device_id, "offline")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:66:4
+65	    service.update_status(device.device_id, "offline")
+66	    assert len(service.list_alerts()) == 1
+67	    service.update_status(device.device_id, "online")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:69:4
+68	    service.update_status(device.device_id, "offline")
+69	    assert len(service.list_alerts()) == 2
+70	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:76:4
+75	    service.list()[0].status = "offline"
+76	    assert service.get(device.device_id).name == "Branch Router"
+77	    assert service.get(device.device_id).status == "online"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:77:4
+76	    assert service.get(device.device_id).name == "Branch Router"
+77	    assert service.get(device.device_id).status == "online"
+78	    service.update_status(device.device_id, "offline")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:80:4
+79	    service.list_alerts()[0].message = "Changed"
+80	    assert service.list_alerts()[0].message != "Changed"
+81	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:86:4
+85	    probe = asyncio.run(service.probe(device.device_id))
+86	    assert probe.simulated is True
+87	    assert probe.reachable is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:87:4
+86	    assert probe.simulated is True
+87	    assert probe.reachable is True
+88	    assert service.get(device.device_id).status == "online"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:88:4
+87	    assert probe.reachable is True
+88	    assert service.get(device.device_id).status == "online"
+89	    assert service.list_alerts() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:89:4
+88	    assert service.get(device.device_id).status == "online"
+89	    assert service.list_alerts() == []
+90	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:93:4
+92	def test_simulated_probe():
+93	    assert asyncio.run(simulate_device_probe("RTR-101")) == {
+94	        "device_id": "RTR-101",
+95	        "reachable": True,
+96	        "simulated": True,
+97	    }
+98	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:101:4
+100	def test_summary_empty_and_populated(service, device):
+101	    assert service.get_device_summary().model_dump() == {
+102	        "total_devices": 0,
+103	        "online_count": 0,
+104	        "offline_count": 0,
+105	        "device_types": [],
+106	    }
+107	    service.register(device)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:113:4
+112	    service.update_status("SW-102", "offline")
+113	    assert service.get_device_summary().model_dump() == {
+114	        "total_devices": 3,
+115	        "online_count": 2,
+116	        "offline_count": 1,
+117	        "device_types": ["router", "switch"],
+118	    }
+119	    assert service.summary() == service.get_device_summary()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:119:4
+118	    }
+119	    assert service.summary() == service.get_device_summary()
+120	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:126:4
+125	    fresh_service = DeviceService(InMemoryDeviceRepository())
+126	    assert fresh_service.list() == []
+127	    assert fresh_service.list_alerts() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_device_service.py:127:4
+126	    assert fresh_service.list() == []
+127	    assert fresh_service.list_alerts() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:69:4
+68	    }
+69	    assert client.post("/devices", json=original).status_code == 201
+70	    assert run_seed(seed_module, sessions) == (15, 0)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:70:4
+69	    assert client.post("/devices", json=original).status_code == 201
+70	    assert run_seed(seed_module, sessions) == (15, 0)
+71	    assert run_seed(seed_module, sessions) == (0, 15)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:71:4
+70	    assert run_seed(seed_module, sessions) == (15, 0)
+71	    assert run_seed(seed_module, sessions) == (0, 15)
+72	    devices = client.get("/devices").json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:73:4
+72	    devices = client.get("/devices").json()
+73	    assert len(devices) == 16
+74	    assert original in devices
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:74:4
+73	    assert len(devices) == 16
+74	    assert original in devices
+75	    assert sum(device["status"] == "online" for device in devices) == 12
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:75:4
+74	    assert original in devices
+75	    assert sum(device["status"] == "online" for device in devices) == 12
+76	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:76:4
+75	    assert sum(device["status"] == "online" for device in devices) == 12
+76	    assert client.get("/alerts").json() == []
+77	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:81:4
+80	    run_seed(seed_module, sessions)
+81	    assert len(client.get("/devices").json()) == 15
+82	    assert {d["status"] for d in client.get("/devices?status=offline").json()} == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:82:4
+81	    assert len(client.get("/devices").json()) == 15
+82	    assert {d["status"] for d in client.get("/devices?status=offline").json()} == {
+83	        "offline"
+84	    }
+85	    assert len(client.get("/devices?status=offline").json()) == 4
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:85:4
+84	    }
+85	    assert len(client.get("/devices?status=offline").json()) == 4
+86	    assert {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:86:4
+85	    assert len(client.get("/devices?status=offline").json()) == 4
+86	    assert {
+87	        d["device_type"] for d in client.get("/devices?device_type=router").json()
+88	    } == {"router"}
+89	    assert {d["name"] for d in client.get("/devices?search=cisco").json()} == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:89:4
+88	    } == {"router"}
+89	    assert {d["name"] for d in client.get("/devices?search=cisco").json()} == {
+90	        "Cisco-Core-Router-01",
+91	        "Cisco-Edge-Switch-01",
+92	    }
+93	    assert [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:93:4
+92	    }
+93	    assert [
+94	        d["device_id"]
+95	        for d in client.get(
+96	            "/devices?search=cisco&status=online&device_type=router"
+97	        ).json()
+98	    ] == ["DEMO-01"]
+99	    assert client.get("/devices?search=NoSuchDevice").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:99:4
+98	    ] == ["DEMO-01"]
+99	    assert client.get("/devices?search=NoSuchDevice").json() == []
+100	    ids = [d["device_id"] for d in client.get("/devices").json()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:101:4
+100	    ids = [d["device_id"] for d in client.get("/devices").json()]
+101	    assert ids == sorted(ids)
+102	    assert [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:102:4
+101	    assert ids == sorted(ids)
+102	    assert [
+103	        d["device_id"] for d in client.get("/devices?limit=5&offset=5").json()
+104	    ] == ids[5:10]
+105	    assert [d["device_id"] for d in client.get("/devices?offset=10").json()] == ids[10:]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:105:4
+104	    ] == ids[5:10]
+105	    assert [d["device_id"] for d in client.get("/devices?offset=10").json()] == ids[10:]
+106	    assert [d["device_id"] for d in client.get("/devices?limit=3").json()] == ids[:3]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:106:4
+105	    assert [d["device_id"] for d in client.get("/devices?offset=10").json()] == ids[10:]
+106	    assert [d["device_id"] for d in client.get("/devices?limit=3").json()] == ids[:3]
+107	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:115:4
+114	    response = client.get(f"/devices?{query}")
+115	    assert response.status_code == 422
+116	    assert "X-Request-ID" in response.headers
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_seed_and_filters.py:116:4
+115	    assert response.status_code == 422
+116	    assert "X-Request-ID" in response.headers
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:69:4
+68	    }
+69	    assert client.post("/devices", json=device).status_code == 201
+70	    assert client.post("/devices", json=device).status_code == 409
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:70:4
+69	    assert client.post("/devices", json=device).status_code == 201
+70	    assert client.post("/devices", json=device).status_code == 409
+71	    assert client.get("/devices").json() == [device]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:71:4
+70	    assert client.post("/devices", json=device).status_code == 409
+71	    assert client.get("/devices").json() == [device]
+72	    assert client.get("/devices/RTR-101").json() == device
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:72:4
+71	    assert client.get("/devices").json() == [device]
+72	    assert client.get("/devices/RTR-101").json() == device
+73	    assert client.get("/devices/summary").json()["total_devices"] == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:73:4
+72	    assert client.get("/devices/RTR-101").json() == device
+73	    assert client.get("/devices/summary").json()["total_devices"] == 1
+74	    assert client.get("/devices/missing").status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:74:4
+73	    assert client.get("/devices/summary").json()["total_devices"] == 1
+74	    assert client.get("/devices/missing").status_code == 404
+75	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:75:4
+74	    assert client.get("/devices/missing").status_code == 404
+75	    assert (
+76	        client.patch("/devices/missing/status", json={"status": "offline"}).status_code
+77	        == 404
+78	    )
+79	    for _ in range(2):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:80:8
+79	    for _ in range(2):
+80	        assert (
+81	            client.patch("/devices/RTR-101/status", json={"status": "offline"}).json()[
+82	                "status"
+83	            ]
+84	            == "offline"
+85	        )
+86	    assert len(client.get("/alerts").json()) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:86:4
+85	        )
+86	    assert len(client.get("/alerts").json()) == 1
+87	    assert client.get("/devices/RTR-101/probe").json() == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:87:4
+86	    assert len(client.get("/alerts").json()) == 1
+87	    assert client.get("/devices/RTR-101/probe").json() == {
+88	        "device_id": "RTR-101",
+89	        "simulated": True,
+90	        "reachable": True,
+91	    }
+92	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:92:4
+91	    }
+92	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+93	    assert len(client.get("/alerts").json()) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:93:4
+92	    assert client.get("/devices/RTR-101").json()["status"] == "offline"
+93	    assert len(client.get("/alerts").json()) == 1
+94	    assert client.get("/devices/summary").json() == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:94:4
+93	    assert len(client.get("/alerts").json()) == 1
+94	    assert client.get("/devices/summary").json() == {
+95	        "total_devices": 1,
+96	        "online_count": 0,
+97	        "offline_count": 1,
+98	        "device_types": ["router"],
+99	    }
+100	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:110:4
+109	    }
+110	    assert (
+111	        client.post("/devices", json={**device, "ip_address": "999.1.1.1"}).status_code
+112	        == 422
+113	    )
+114	    assert client.post("/devices", json=device).status_code == 201
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:114:4
+113	    )
+114	    assert client.post("/devices", json=device).status_code == 201
+115	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:115:4
+114	    assert client.post("/devices", json=device).status_code == 201
+115	    assert (
+116	        client.patch("/devices/RTR-101/status", json={"status": "invalid"}).status_code
+117	        == 422
+118	    )
+119	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:119:4
+118	    )
+119	    assert (
+120	        client.patch("/devices/RTR-101/status", json={"status": "offline"}).status_code
+121	        == 200
+122	    )
+123	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:123:4
+122	    )
+123	    assert client.get("/alerts").json() == []
+124	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:134:4
+133	    }
+134	    assert client.post("/devices", json=device).status_code == 201
+135	    with monkeypatch.context() as patch:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:140:4
+139	        response = client.post("/devices", json={**device, "name": "Other Router"})
+140	    assert response.status_code == 409
+141	    assert client.get("/devices/RTR-RACE").json() == device
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:141:4
+140	    assert response.status_code == 409
+141	    assert client.get("/devices/RTR-RACE").json() == device
+142	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:160:4
+159	        session_generator.close()
+160	    assert client.get("/devices").json()[0]["device_id"] == "legacy device"
+161	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:171:4
+170	    }
+171	    assert client.post("/devices", json=device).status_code == 201
+172	    assert client.get("/devices/unknown-404").status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:172:4
+171	    assert client.post("/devices", json=device).status_code == 201
+172	    assert client.get("/devices/unknown-404").status_code == 404
+173	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:175:4
+174	    business_events = [event for event in events if "device_id" in event]
+175	    assert [
+176	        (event["event"], event["level"], event["device_id"])
+177	        for event in business_events
+178	    ] == [
+179	        ("device_registration_requested", "info", "RTR-LOG"),
+180	        ("device_registered", "info", "RTR-LOG"),
+181	        ("device_request_failed", "warning", "unknown-404"),
+182	    ]
+183	    assert all("timestamp" in event for event in events)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:183:4
+182	    ]
+183	    assert all("timestamp" in event for event in events)
+184	    assert all(re.fullmatch(r"[a-f0-9]{32}", event["request_id"]) for event in events)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:184:4
+183	    assert all("timestamp" in event for event in events)
+184	    assert all(re.fullmatch(r"[a-f0-9]{32}", event["request_id"]) for event in events)
+185	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:195:4
+194	    }
+195	    assert client.post("/devices", json=device).status_code == 201
+196	    headers = {"X-Request-ID": "lab-trace-201"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:201:8
+200	        )
+201	        assert response.status_code == 200
+202	        assert response.headers["X-Request-ID"] == headers["X-Request-ID"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:202:8
+201	        assert response.status_code == 200
+202	        assert response.headers["X-Request-ID"] == headers["X-Request-ID"]
+203	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:208:4
+207	    ]
+208	    assert [event["event"] for event in business_events] == [
+209	        "device_status_changed",
+210	        "offline_alert_created",
+211	    ]
+212	    assert all(event["device_id"] == "RTR-TRACE" for event in business_events)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:212:4
+211	    ]
+212	    assert all(event["device_id"] == "RTR-TRACE" for event in business_events)
+213	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:213:4
+212	    assert all(event["device_id"] == "RTR-TRACE" for event in business_events)
+213	    assert (
+214	        len([event for event in matching if event["event"] == "request_completed"]) == 2
+215	    )
+216	    assert len(client.get("/alerts").json()) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:216:4
+215	    )
+216	    assert len(client.get("/alerts").json()) == 1
+217	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:230:4
+229	    ]
+230	    assert re.fullmatch(r"[a-f0-9]{32}", generated)
+231	    assert supplied == "lab-trace-101"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:231:4
+230	    assert re.fullmatch(r"[a-f0-9]{32}", generated)
+231	    assert supplied == "lab-trace-101"
+232	    assert re.fullmatch(r"[a-f0-9]{32}", invalid)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:232:4
+231	    assert supplied == "lab-trace-101"
+232	    assert re.fullmatch(r"[a-f0-9]{32}", invalid)
+233	    assert re.fullmatch(r"[a-f0-9]{32}", oversized)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:233:4
+232	    assert re.fullmatch(r"[a-f0-9]{32}", invalid)
+233	    assert re.fullmatch(r"[a-f0-9]{32}", oversized)
+234	    assert len({generated, invalid, oversized}) == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:234:4
+233	    assert re.fullmatch(r"[a-f0-9]{32}", oversized)
+234	    assert len({generated, invalid, oversized}) == 3
+235	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:242:4
+241	    )
+242	    assert response.status_code == 404
+243	    assert response.headers["X-Request-ID"] == "lab-trace-301"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:243:4
+242	    assert response.status_code == 404
+243	    assert response.headers["X-Request-ID"] == "lab-trace-301"
+244	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:245:4
+244	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+245	    assert [event["event"] for event in events] == [
+246	        "device_request_failed",
+247	        "request_completed",
+248	    ]
+249	    assert events[0]["level"] == "warning"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:249:4
+248	    ]
+249	    assert events[0]["level"] == "warning"
+250	    assert events[0]["error_type"] == "DeviceNotFoundError"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:250:4
+249	    assert events[0]["level"] == "warning"
+250	    assert events[0]["error_type"] == "DeviceNotFoundError"
+251	    assert events[0]["device_id"] == "unknown-404"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:251:4
+250	    assert events[0]["error_type"] == "DeviceNotFoundError"
+251	    assert events[0]["device_id"] == "unknown-404"
+252	    assert events[1]["status_code"] == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:252:4
+251	    assert events[0]["device_id"] == "unknown-404"
+252	    assert events[1]["status_code"] == 404
+253	    assert events[1]["path"] == "/devices/{device_id}"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:253:4
+252	    assert events[1]["status_code"] == 404
+253	    assert events[1]["path"] == "/devices/{device_id}"
+254	    assert events[1]["duration_ms"] >= 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:254:4
+253	    assert events[1]["path"] == "/devices/{device_id}"
+254	    assert events[1]["duration_ms"] >= 0
+255	    assert all(event["request_id"] == "lab-trace-301" for event in events)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:255:4
+254	    assert events[1]["duration_ms"] >= 0
+255	    assert all(event["request_id"] == "lab-trace-301" for event in events)
+256	    assert "DEMO-DO-NOT-USE" not in log_stream.getvalue()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:256:4
+255	    assert all(event["request_id"] == "lab-trace-301" for event in events)
+256	    assert "DEMO-DO-NOT-USE" not in log_stream.getvalue()
+257	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:267:4
+266	    }
+267	    assert client.post("/devices", json=device).status_code == 201
+268	    response = client.post(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:271:4
+270	    )
+271	    assert response.status_code == 409
+272	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:275:4
+274	    warnings = [event for event in matching if event["level"] == "warning"]
+275	    assert len(warnings) == 1
+276	    assert warnings[0]["error_type"] == "DeviceAlreadyExistsError"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:276:4
+275	    assert len(warnings) == 1
+276	    assert warnings[0]["error_type"] == "DeviceAlreadyExistsError"
+277	    assert warnings[0]["device_id"] == "RTR-DUP"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:277:4
+276	    assert warnings[0]["error_type"] == "DeviceAlreadyExistsError"
+277	    assert warnings[0]["device_id"] == "RTR-DUP"
+278	    assert [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:278:4
+277	    assert warnings[0]["device_id"] == "RTR-DUP"
+278	    assert [
+279	        event["status_code"]
+280	        for event in matching
+281	        if event["event"] == "request_completed"
+282	    ] == [409]
+283	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:296:4
+295	        )
+296	    assert [response.headers["X-Request-ID"] for response in responses] == request_ids
+297	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:299:4
+298	    completed = [event for event in events if event["event"] == "request_completed"]
+299	    assert sorted(event["request_id"] for event in completed) == sorted(request_ids)
+300	    assert all(event["path"] == "/health" for event in completed)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:300:4
+299	    assert sorted(event["request_id"] for event in completed) == sorted(request_ids)
+300	    assert all(event["path"] == "/health" for event in completed)
+301	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:307:4
+306	    )
+307	    assert response.status_code == 404
+308	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:310:4
+309	    warning = next(event for event in events if event["level"] == "warning")
+310	    assert warning["device_id"] == "[redacted]"
+311	    assert "unsafe device" not in log_stream.getvalue()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:311:4
+310	    assert warning["device_id"] == "[redacted]"
+311	    assert "unsafe device" not in log_stream.getvalue()
+312	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:322:4
+321	    }
+322	    assert client.post("/devices", json=device).status_code == 201
+323	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:336:4
+335	        )
+336	    assert response.status_code == 500
+337	    assert response.headers["X-Request-ID"] == "lab-failure"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:337:4
+336	    assert response.status_code == 500
+337	    assert response.headers["X-Request-ID"] == "lab-failure"
+338	    events = [json.loads(line) for line in log_stream.getvalue().splitlines()]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:341:4
+340	    error = next(event for event in failures if event["event"] == "request_failed")
+341	    assert error["level"] == "error"
+342	    assert error["error_type"] == "RuntimeError"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:342:4
+341	    assert error["level"] == "error"
+342	    assert error["error_type"] == "RuntimeError"
+343	    assert error["stack_trace"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:343:4
+342	    assert error["error_type"] == "RuntimeError"
+343	    assert error["stack_trace"]
+344	    assert [
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:344:4
+343	    assert error["stack_trace"]
+344	    assert [
+345	        event["status_code"]
+346	        for event in failures
+347	        if event["event"] == "request_completed"
+348	    ] == [500]
+349	    assert "DEMO-DO-NOT-USE" not in log_stream.getvalue()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:349:4
+348	    ] == [500]
+349	    assert "DEMO-DO-NOT-USE" not in log_stream.getvalue()
+350	    assert client.get("/devices/RTR-FAIL").json()["status"] == "online"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:350:4
+349	    assert "DEMO-DO-NOT-USE" not in log_stream.getvalue()
+350	    assert client.get("/devices/RTR-FAIL").json()["status"] == "online"
+351	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:351:4
+350	    assert client.get("/devices/RTR-FAIL").json()["status"] == "online"
+351	    assert client.get("/alerts").json() == []
+352	
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'DEMO-DO-NOT-USE'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: ./tests/test_sqlalchemy_api.py:357:4
+356	        "redaction_demo",
+357	        token="DEMO-DO-NOT-USE",
+358	        API_KEY="fake-key",
+359	        device_id="RTR-TEST",
+360	    )
+361	    output = log_stream.getvalue()
+362	    event = json.loads(output.splitlines()[-1])
+363	    assert event["token"] == "***"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:363:4
+362	    event = json.loads(output.splitlines()[-1])
+363	    assert event["token"] == "***"
+364	    assert event["API_KEY"] == "***"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:364:4
+363	    assert event["token"] == "***"
+364	    assert event["API_KEY"] == "***"
+365	    assert event["device_id"] == "RTR-TEST"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:365:4
+364	    assert event["API_KEY"] == "***"
+365	    assert event["device_id"] == "RTR-TEST"
+366	    assert "DEMO-DO-NOT-USE" not in output
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:366:4
+365	    assert event["device_id"] == "RTR-TEST"
+366	    assert "DEMO-DO-NOT-USE" not in output
+367	    assert "fake-key" not in output
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:367:4
+366	    assert "DEMO-DO-NOT-USE" not in output
+367	    assert "fake-key" not in output
+368	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:378:4
+377	    }
+378	    assert client.post("/devices", json=device).status_code == 201
+379	    original_save_alert = SQLAlchemyDeviceRepository.save_alert
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:389:4
+388	        client.patch("/devices/RTR-101/status", json={"status": "offline"})
+389	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+390	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:390:4
+389	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+390	    assert client.get("/alerts").json() == []
+391	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:401:4
+400	    }
+401	    assert client.post("/devices", json=device).status_code == 201
+402	    original_commit = Session.commit
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:412:4
+411	    monkeypatch.setattr(Session, "commit", original_commit)
+412	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+413	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_api.py:413:4
+412	    assert client.get("/devices/RTR-101").json()["status"] == "online"
+413	    assert client.get("/alerts").json() == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:37:8
+36	        repository.add_device(device)
+37	        assert repository.get_device(device.device_id) == device
+38	        assert repository.list_devices() == [device]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:38:8
+37	        assert repository.get_device(device.device_id) == device
+38	        assert repository.list_devices() == [device]
+39	        assert repository.update_status(device.device_id, "offline").status == "offline"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:39:8
+38	        assert repository.list_devices() == [device]
+39	        assert repository.update_status(device.device_id, "offline").status == "offline"
+40	        repository.save_alert(alert)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:43:8
+42	        repository = SQLAlchemyDeviceRepository(session)
+43	        assert repository.get_device(device.device_id).status == "offline"
+44	        assert repository.get_device("missing") is None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:44:8
+43	        assert repository.get_device(device.device_id).status == "offline"
+44	        assert repository.get_device("missing") is None
+45	        assert repository.list_alerts() == [alert]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_sqlalchemy_repository.py:45:8
+44	        assert repository.get_device("missing") is None
+45	        assert repository.list_alerts() == [alert]
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1433
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 184
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 182
+Files skipped (0):

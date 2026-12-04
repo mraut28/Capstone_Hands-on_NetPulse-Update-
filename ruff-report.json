@@ -1,0 +1,173 @@
+[
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 63,
+      "row": 22
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 25,
+      "row": 22
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 34
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 34
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 69,
+      "row": 44
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 42,
+      "row": 44
+    },
+    "message": "Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 44,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 49
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 49
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 49,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 56
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 56
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 56,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 68
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 68
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 68,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 80
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 80
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 80,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 93
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 93
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 93,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 87,
+      "row": 99
+    },
+    "filename": "/home/mrraut615/Desktop/Phase 5/Capstone Hands-on : NetPulse/app/routes/devices.py",
+    "fix": null,
+    "location": {
+      "column": 49,
+      "row": 99
+    },
+    "message": "Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-default-argument",
+    "noqa_row": 99,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+  }
+]
